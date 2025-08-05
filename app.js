@@ -6,6 +6,11 @@
  * Versão 1.0
  ************************************************************************************/
 
+const MESSAGE_ERROR_EMPTY        = 'ERRO: É obrigatorio o preencimento de todas as informações'
+const MESSAGE_ERROR_OUT_OF_RANGE = 'ERRO: Dados inválidos. Você deve entrar com valores entre 0 a 10'
+const MESSAGE_ERROR_NAN          = 'ERRO: Digite somente numeros'
+
+
 //Import da biblioteca do readline para manipular entrada de dados no terminal
 var readline = require('readline')
 
@@ -45,13 +50,18 @@ entradaDeDados.question('Digite seu nome: ', function (nome) {
                     let nota4 = valor4
 
 
-
+                    //validação de entrada vazia
                     if (nomeAluno == '' || nota1 == "" || nota2 == "" || nota3 == "" || nota4 == "") {
-                        console.log('ERRO: É obrigatorio o preencimento de todas as informações')
+                        console.log(MESSAGE_ERROR_EMPTY)
+                    // validação para bloquear a entrada de letras
                     } else if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3) || isNaN(nota4)) {
-                        console.log('ERRO: Digite somente numeros')
-                    } else if (Number(nota1) < 0 || Number(nota1) > 10 || Number(nota2) < 0 || Number(nota2) > 10 || Number(nota3) < 0 || Number(nota3) > 10 || Number(nota4) < 0 || Number(nota4) > 10) {
-                        console.log('ERRO: Dados inválidos. Você deve entrar com valores entre 0 a 10.')
+                        console.log(MESSAGE_ERROR_NAN)
+                    //Validação de valores entre 0 até 10
+                    } else if ( Number(nota1) < 0 || Number(nota1) > 10 || 
+                                Number(nota2) < 0 || Number(nota2) > 10 || 
+                                Number(nota3) < 0 || Number(nota3) > 10 || 
+                                Number(nota4) < 0 || Number(nota4) > 10) {
+                        console.log(MESSAGE_ERROR_OUT_OF_RANGE)
                     } else {
                         let media = (Number(nota1) + Number(nota2) + Number(nota3) + Number(nota4)) / 4
                         let statusAluno
