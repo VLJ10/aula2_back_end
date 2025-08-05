@@ -10,6 +10,8 @@ const MESSAGE_ERROR_EMPTY        = 'ERRO: É obrigatorio o preencimento de todas
 const MESSAGE_ERROR_OUT_OF_RANGE = 'ERRO: Dados inválidos. Você deve entrar com valores entre 0 a 10'
 const MESSAGE_ERROR_NAN          = 'ERRO: Digite somente numeros'
 
+//Import da biblioteca para calcular as médias escolares
+const mediaEscolar = require('./modulo/media.js')
 
 //Import da biblioteca do readline para manipular entrada de dados no terminal
 var readline = require('readline')
@@ -63,18 +65,15 @@ entradaDeDados.question('Digite seu nome: ', function (nome) {
                                 Number(nota4) < 0 || Number(nota4) > 10) {
                         console.log(MESSAGE_ERROR_OUT_OF_RANGE)
                     } else {
-                        let media = (Number(nota1) + Number(nota2) + Number(nota3) + Number(nota4)) / 4
-                        let statusAluno
+                        let media = mediaEscolar.calcularMedia(nota1, nota2, nota3, nota4)
 
+                        let statusAluno = mediaEscolar.validarStatuMedia(media)
 
-                        if (media >= 7 && media <= 10) {
-                            statusAluno = 'APROVADO'
-                        } else if (media < 7 && media >= 5) {
-                            statusAluno = 'EXAME'
-                        } else if (media < 5 && media >= 0) {
-                            statusAluno = 'REPROVADO'
+                        if(statusAluno){
+                             console.log(`O aluno(a) ${nomeAluno} teve a média ${media} e esta ${statusAluno}`)
                         }
-                        console.log(`O aluno(a) ${nomeAluno} teve a média ${media.toFixed(1)} e esta ${statusAluno}`)
+                        
+                       
                     }
 
                 })// Fecha a entrada do Nome nota4
